@@ -24,5 +24,10 @@ The IT guide has three mistakes. We found the first one together in class. Find 
 
 - **System:** PolicyMaster.
 - **The guide says:** PolicyMaster allows 60 calls per minute for all users together.
-- **What I saw (and the command):** [Add the actual command and output from Job C call-limit test.]
-- **What would go wrong if we trusted the guide:** [Explain the actual risk based on the call-limit test results.]
+- **What I saw (and the command):** I ran `python3 check_limit.py` twice, waiting one minute between runs.
+
+  - First run: [Enter successful calls before first refusal].
+  - Second run: [Enter successful calls before first refusal].
+  - HTTP status code: [Enter actual status code].
+
+- **What would go wrong if we trusted the guide:** Our program may send too many requests to PolicyMaster. On a busy Monday morning, this could cause requests from claims handlers and branch offices to be refused. This could delay claim processing and affect other teams that depend on PolicyMaster.
