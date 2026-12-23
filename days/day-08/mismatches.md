@@ -2,24 +2,27 @@
 
 The IT guide has three mistakes. We found the first one together in class. Find the other two this afternoon.
 
-For each one, write what the guide says, what you saw (with the command you ran), and what would go wrong if we trusted the guide.
+## Mismatch 1: Finance amount
 
-## Mismatch 1: the finance amount (found in class)
+- **The guide says:** The Finance CSV `amount` column contains the premium in rupees.
+- **What I saw (and the command):** I ran `python3 pull_claim.py C-1204`. The output showed `Rs 18,45,000`, but the correct premium was `Rs 18,450`. The amount in the CSV was stored in paise, not rupees. Dividing the amount by 100 gave the correct value.
+- **What would go wrong if we trusted the guide:** The handler could misunderstand the premium paid by the customer and make an incorrect decision during claim processing.
 
-- **The guide says:**
-- **What I saw (and the command):**
-- **What would go wrong if we trusted the guide:**
+## Mismatch 2: CustomerHub policy start date
 
-## Mismatch 2
+- **System:** CustomerHub and PolicyMaster.
+- **The guide says:** CustomerHub's `policy_start` is copied from PolicyMaster and IT keeps it updated, so both systems always show the same start date. It also says we can read the date from either system.
+- **What I saw (and the command):** I ran `python3 pull_claim.py C-1208`.
 
-- **System:**
-- **The guide says:**
-- **What I saw (and the command):**
-- **What would go wrong if we trusted the guide:**
+  - CustomerHub policy start: `2021-10-01`
+  - PolicyMaster policy start: `01/10/2026`
 
-## Mismatch 3
+  The dates are different. According to the IT guide, PolicyMaster is the trusted source for policies and what they cover.
+- **What would go wrong if we trusted the guide:** If the handler trusts CustomerHub's date, they may believe the policy started in October 2021 and that the 24-month waiting period for joint replacement has been completed. This could lead to approving an ineligible claim of Rs 3,40,000. The handler must verify the policy start date using PolicyMaster.
 
-- **System:**
-- **The guide says:**
-- **What I saw (and the command):**
-- **What would go wrong if we trusted the guide:**
+## Mismatch 3: PolicyMaster call limit
+
+- **System:** PolicyMaster.
+- **The guide says:** PolicyMaster allows 60 calls per minute for all users together.
+- **What I saw (and the command):** [Add the actual command and output from Job C call-limit test.]
+- **What would go wrong if we trusted the guide:** [Explain the actual risk based on the call-limit test results.]
